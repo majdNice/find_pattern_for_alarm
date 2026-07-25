@@ -1,0 +1,42 @@
+EXTERNAL EMAIL
+
+
+
+You are receiving this email because your Amazon CloudWatch Alarm "production-warning-lambda-ecs-event-handler-concurrent-execution" in the US West (Oregon) region has entered the OK state, because "Threshold Crossed: 1 datapoint [6.0 (12/07/26 06:27:00)] was not greater than or equal to the threshold (14.0)." at "Sunday 12 July, 2026 06:28:12 UTC".
+
+View this alarm in the AWS Management Console:
+https://us-west-2.console.aws.amazon.com/cloudwatch/deeplink.js?region=us-west-2#alarmsV2:alarm/production-warning-lambda-ecs-event-handler-concurrent-execution
+
+Alarm Details:
+- Name:                       production-warning-lambda-ecs-event-handler-concurrent-execution
+- Description:                Warning concurrent execution alarm for lambda.
+- State Change:               ALARM -> OK
+- Reason for State Change:    Threshold Crossed: 1 datapoint [6.0 (12/07/26 06:27:00)] was not greater than or equal to the threshold (14.0).
+- Timestamp:                  Sunday 12 July, 2026 06:28:12 UTC
+- AWS Account:                918987959928
+- Alarm Arn:                  arn:aws:cloudwatch:us-west-2:918987959928:alarm:production-warning-lambda-ecs-event-handler-concurrent-execution
+
+Threshold:
+- The alarm is in the ALARM state when the metric is GreaterThanOrEqualToThreshold 14.0 for at least 1 of the last 1 period(s) of 60 seconds.
+
+Monitored Metric:
+- MetricNamespace:                     AWS/Lambda
+- MetricName:                          ConcurrentExecutions
+- Dimensions:                          [FunctionName = production-lambda-ecs-event-handler]
+- Period:                              60 seconds
+- Statistic:                           Maximum
+- Unit:                                not specified
+- TreatMissingData:                    notBreaching
+
+
+State Change Actions:
+- OK: [arn:aws:sns:us-west-2:918987959928:production-cloudwatch-mcr-stars-topic] [arn:aws:sns:us-west-2:918987959928:production-cloudwatch-bmc-info]
+- ALARM: [arn:aws:sns:us-west-2:918987959928:production-cloudwatch-bmc-info] [arn:aws:sns:us-west-2:918987959928:production-cloudwatch-mcr-stars-topic]
+- INSUFFICIENT_DATA:
+
+
+--
+If you wish to stop receiving notifications from this topic, please click or visit the link below to unsubscribe:
+https://sns.us-west-2.amazonaws.com/unsubscribe.html?SubscriptionArn=arn:aws:sns:us-west-2:918987959928:production-cloudwatch-mcr-stars-topic:79cb6616-cfa5-450e-b154-c089af5230a9&Endpoint=WCXPTUCXoneRecordingR&DStars@nice.com
+
+Please do not reply directly to this email. If you have any questions or comments regarding this email, please contact us at https://aws.amazon.com/support

@@ -1,0 +1,21 @@
+{
+  "name": "cloudwatch-alarm-query",
+  "version": "1.0.0",
+  "description": "Extract alarm metadata and query CloudWatch metrics",
+  "main": "queryMetric.js",
+  "type": "module",
+  "scripts": {
+    "start": "node queryMetric.js",
+    "agent": "node agent.js",
+    "mcp": "node mcp-server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.55.0",
+    "@aws-sdk/client-cloudwatch": "^3.0.0",
+    "@aws-sdk/client-lambda": "^3.0.0",
+    "@aws-sdk/client-sts": "^3.0.0",
+    "@aws-sdk/credential-providers": "^3.1081.0",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  }
+}

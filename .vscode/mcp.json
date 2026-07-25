@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "concurrency-alarm": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/scripts/mcp_server.js"],
+      "env": {
+        "AWS_PROFILE": "default"
+      }
+    }
+  }
+}

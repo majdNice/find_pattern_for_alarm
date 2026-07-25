@@ -1,0 +1,42 @@
+EXTERNAL EMAIL
+
+
+
+You are receiving this email because your Amazon CloudWatch Alarm "production-za-warning-lambda-cxrec-im-recording-updates-concurrent-execution" in the Africa (Cape Town) region has entered the ALARM state, because "Threshold Crossed: 1 datapoint [47.0 (10/07/26 13:12:00)] was greater than or equal to the threshold (38.0)." at "Friday 10 July, 2026 13:13:06 UTC".
+
+View this alarm in the AWS Management Console:
+https://af-south-1.console.aws.amazon.com/cloudwatch/deeplink.js?region=af-south-1#alarmsV2:alarm/production-za-warning-lambda-cxrec-im-recording-updates-concurrent-execution
+
+Alarm Details:
+- Name:                       production-za-warning-lambda-cxrec-im-recording-updates-concurrent-execution
+- Description:                Warning concurrent execution alarm for default lambda.
+- State Change:               OK -> ALARM
+- Reason for State Change:    Threshold Crossed: 1 datapoint [47.0 (10/07/26 13:12:00)] was greater than or equal to the threshold (38.0).
+- Timestamp:                  Friday 10 July, 2026 13:13:06 UTC
+- AWS Account:                529088275443
+- Alarm Arn:                  arn:aws:cloudwatch:af-south-1:529088275443:alarm:production-za-warning-lambda-cxrec-im-recording-updates-concurrent-execution
+
+Threshold:
+- The alarm is in the ALARM state when the metric is GreaterThanOrEqualToThreshold 38.0 for at least 1 of the last 1 period(s) of 60 seconds.
+
+Monitored Metric:
+- MetricNamespace:                     AWS/Lambda
+- MetricName:                          ConcurrentExecutions
+- Dimensions:                          [FunctionName = production-za-lambda-cxrec-im-recording-updates]
+- Period:                              60 seconds
+- Statistic:                           Maximum
+- Unit:                                not specified
+- TreatMissingData:                    notBreaching
+
+
+State Change Actions:
+- OK: [arn:aws:sns:af-south-1:529088275443:production-za-cloudwatch-mcr-stars-topic]
+- ALARM: [arn:aws:sns:af-south-1:529088275443:production-za-cloudwatch-mcr-stars-topic]
+- INSUFFICIENT_DATA:
+
+
+--
+If you wish to stop receiving notifications from this topic, please click or visit the link below to unsubscribe:
+https://sns.af-south-1.amazonaws.com/unsubscribe.html?SubscriptionArn=arn:aws:sns:af-south-1:529088275443:production-za-cloudwatch-mcr-stars-topic:e24df206-0ab9-4237-aa73-99bdc4473de0&Endpoint=Enterprise_PTU_MCR_Cloud_R&D_Stars@nice.com
+
+Please do not reply directly to this email. If you have any questions or comments regarding this email, please contact us at https://aws.amazon.com/support
