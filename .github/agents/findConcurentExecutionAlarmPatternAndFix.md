@@ -71,11 +71,9 @@ Based on `threeMonthsData` and `reservedConcurrency`, classify the alarm pattern
 Preferred — evaluate these 3 cases first (require the metric to have reached `reservedConcurrency`):
 - `spike-max`: a sudden increase in the metric value that reaches `reservedConcurrency` for a short period of time.
 - `trend-max`: a gradual increase in the metric value that reaches `reservedConcurrency` over a longer period of time.
-- `occasion-max`: a recurring but unsustained increase in the metric value that periodically reaches `reservedConcurrency`.
-
-Fallback — evaluate these 3 cases only if none of the above 3 apply:
 - `spike-alarm`: a sudden increase in the metric value that exceeds the threshold for a short period of time.
-- `trend-alarm`: a gradual increase in the metric value that exceeds the threshold over a longer period of time.
+- `trend-alarm`: a gradual increase in the metric value that exceeds the threshold over a longer period of time, or concurrent executions that consistently remain above the alarm threshold.
+- `occasion-max`: a recurring but unsustained increase in the metric value that periodically reaches `reservedConcurrency`.
 - `occasion-alarm`: a recurring but unsustained increase in the metric value that periodically exceeds the threshold.
 
 ### Step 4 — Get Data from the Last 2 Weeks
@@ -88,7 +86,7 @@ Using both `threeMonthsData` and `twoWeeksData`:
 - `spike-max` and `trend-max`: based on invocation count and duration, decide how much to increase the lambda reserved concurrency. Use different formulas for `spike-max` vs `trend-max` (e.g., spike-max should account for the peak burst, while trend-max should account for the growth rate). Set `fix` to increase the lambda reserved concurrency by the amount you decide, and update the concurrent execution alarms accordingly (warning at 80% of the new value, critical at 90%). If the alarms do not exist, add them.
 - `occasion-max`: set `fix` to no fix required.
 - `spike-alarm`: set `fix` to no fix required.
-- `trend-alarm`: set `fix` to increase the threshold for `alarmName` by the amount you see fit. If the alarm is a warning alarm, also adjust the corresponding critical alarm by the same rate, keeping both alarms at a reasonable distance below the default reserved concurrency.
+- `trend-alarm`: set `fix` to increase the threshold for `alarmName` only, by the amount you see fit. Keep the new threshold at a reasonable distance below the default reserved concurrency. Do not adjust any other alarms.
 - `occasion-alarm`: set `fix` to no fix required.
 
 > **If `fix` is no fix required**: skip Steps 6–10 and go directly to Step 11 (Output).
