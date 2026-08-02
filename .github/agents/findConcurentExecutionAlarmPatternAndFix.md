@@ -7,6 +7,7 @@ argument-hint: "Input: CloudWatch alarm notification email (plain text). Output:
 
 # Pattern Recognition Agent — Lambda Concurrency and number of invocations
 Given an alarm notification email, this agent will identify the alarm pattern and either commit a fix on a new branch or return no fix is applicable based on the analysis of the alarm data.
+Your task is not always to prevent the alarm from happening; sometimes the alarm indicates an issue we want to be aware of it.
 
 ## Input
 
@@ -66,15 +67,17 @@ Call the mcp tool `getLastThreeMonths` with `lambdaName` and `region` to retriev
 Set `threeMonthsData` to the result.
 
 ### Step 3 — Classify the Alarm Pattern
-Based on `threeMonthsData` and `reservedConcurrency`, classify the alarm pattern as one of the following:
+Based on `threeMonthsData` and `reservedConcurrency`, classify the alarm pattern as one of the following please go over all of them carefully and make sure you understand the differences between them and pick the most appropriate one:
 
-Preferred — evaluate these 3 cases first (require the metric to have reached `reservedConcurrency`):
-- `spike-max`: a sudden increase in the metric value that reaches `reservedConcurrency` for a short period of time.
-- `trend-max`: a gradual increase in the metric value that reaches `reservedConcurrency` over a longer period of time.
-- `spike-alarm`: a sudden increase in the metric value that exceeds the threshold for a short period of time.
-- `trend-alarm`: a gradual increase in the metric value that exceeds the threshold over a longer period of time, or concurrent executions that consistently remain above the alarm threshold.
-- `occasion-max`: a recurring but unsustained increase in the metric value that periodically reaches `reservedConcurrency`.
-- `occasion-alarm`: a recurring but unsustained increase in the metric value that periodically exceeds the threshold.
+- `trend-max`: the metric hits the `reservedConcurrency` over a longer period of time consistently which means the lambda is consistently operating at its maximum capacity.
+
+- `spike-max-with-alarm`: a sudden increase in the metric value that reaches `reservedConcurrency` for a short period of time and gets back to normal but also the alarm triggers consistently.
+
+- `spike-max`: a sudden increase in the metric value that reaches `reservedConcurrency` for a short period of time and gets back to normal.
+
+- `trend-alarm`: the metric hits the threshold over a longer period of time consistently which means the lambda is consistently operating above the alarm threshold.
+
+- `occasion-alarm`: the metric periodically exceeds the threshold but not consistently, indicating occasional spikes.
 
 ### Step 4 — Get Data from the Last 2 Weeks
 Call the mcp tool `getLast2Weeks` with `lambdaName` and `region` to retrieve Invocations, ConcurrentExecutions, and Duration metrics at 10-minute granularity over the last 2 weeks.
@@ -82,11 +85,14 @@ Set `twoWeeksData` to the result.
 
 ### Step 5 — Decide What to Do Based on the Alarm Pattern
 Using both `threeMonthsData` and `twoWeeksData`:
+- `trend-max`: set `fix` to increase the lambda reserved concurrency by a calculated amount based on the growth rate of invocations and duration over the last 3 months. Update the concurrent execution alarms accordingly (warning at 80% of the new value, critical at 90%). If the alarms do not exist, add them.
 
-- `spike-max` and `trend-max`: based on invocation count and duration, decide how much to increase the lambda reserved concurrency. Use different formulas for `spike-max` vs `trend-max` (e.g., spike-max should account for the peak burst, while trend-max should account for the growth rate). Set `fix` to increase the lambda reserved concurrency by the amount you decide, and update the concurrent execution alarms accordingly (warning at 80% of the new value, critical at 90%). If the alarms do not exist, add them.
-- `occasion-max`: set `fix` to no fix required.
-- `spike-alarm`: set `fix` to no fix required.
-- `trend-alarm`: set `fix` to increase the threshold for `alarmName` only, by the amount you see fit. Keep the new threshold at a reasonable distance below the default reserved concurrency. Do not adjust any other alarms.
+- `spike-max-with-alarm`: set `fix` to increase the lambda alarm threshold for `alarmName` only, by the amount you see fit. Keep the new threshold at a reasonable distance below the default reserved concurrency and if there is alarm that is bigger than the current alarm change the other alarm if needed like warning and critical if the current alarm is warning and it needs a increase in thereshold and the new value is bigger than the critical alarm adjust the critical alarm also.
+
+- `spike-max`: if the spike is a one-time event, set `fix` to no fix required needs a dev review.
+
+- `trend-alarm`: set `fix` to increase the threshold for `alarmName` only, by the amount you see fit. Keep the new threshold at a reasonable distance below the default reserved concurrency and if there is alarm that is bigger than the current alarm change the other alarm if needed like warning and critical if the current alarm is warning and it needs a increase in thereshold and the new value is bigger than the critical alarm adjust the critical alarm also. .
+
 - `occasion-alarm`: set `fix` to no fix required.
 
 > **If `fix` is no fix required**: skip Steps 6–10 and go directly to Step 11 (Output).
